@@ -57,11 +57,33 @@ for d in decks:
     rows.append((d, len(cards), sections))
     print(f"{d['slug']}: {len(cards)} cards")
 
+GROUP_ORDER = ["Portuguese Lab", "Verbs", "Vocabulary"]   # others follow in order of first appearance
+
+def default_group(slug):
+    return "Portuguese Lab" if slug.startswith("pl-") else "Verbs" if slug.startswith("verbs") else "Vocabulary"
+
+def subtitle(n, secs):
+    shown = " · ".join(secs[:3]) + (f" · +{len(secs) - 3} more" if len(secs) > 3 else "")
+    return f"{n} cards · {shown}"
+
+groups = {}
+for d, n, secs in rows:
+    groups.setdefault(d.get("group") or default_group(d["slug"]), []).append((d, n, secs))
+order = [g for g in GROUP_ORDER if g in groups] + [g for g in groups if g not in GROUP_ORDER]
+
+def deck_li(d, n, secs):
+    return f'''      <li class="deck" data-deck="{d['slug']}" data-total="{n}">
+        <div><h2>{html.escape(d['title'])}</h2><p>{html.escape(subtitle(n, secs))}</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="{d['slug']}/mobile.html">Touch</a><a class="btn" data-desktop href="{d['slug']}/">Mac</a></div>
+      </li>'''
+
 items = "\n".join(
-    f'''    <li class="deck" data-deck="{d['slug']}" data-total="{n}">
-      <div><h2>{html.escape(d['title'])}</h2><p>{n} cards · {html.escape(" · ".join(secs))}</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="{d['slug']}/mobile.html">Touch</a><a class="btn" data-desktop href="{d['slug']}/">Mac</a></div>
-    </li>''' for d, n, secs in rows)
+    f'''  <details class="group" data-group="{html.escape(g)}" open>
+    <summary><span class="gname">{html.escape(g)}</span><span class="gcount">{len(groups[g])} deck{"s" if len(groups[g]) != 1 else ""}</span></summary>
+    <ul>
+{chr(10).join(deck_li(*r) for r in groups[g])}
+    </ul>
+  </details>''' for g in order)
 home = (BUILD / "home.html").read_text(encoding="utf-8").replace("__DECKS__", items)
 (SITE / "index.html").write_text(home, encoding="utf-8")
 print("index.html written")

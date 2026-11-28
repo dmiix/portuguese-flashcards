@@ -18,6 +18,13 @@
     .eyebrow { margin:0 0 4px; color:var(--green); font-size:.78rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
     h1 { margin:0 0 20px; font-size:clamp(1.6rem,5vw,2.2rem); line-height:1.15; }
     ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+    .group { margin:0 0 18px; }
+    .group > summary { display:flex; align-items:center; gap:10px; padding:6px 2px 10px; cursor:pointer; list-style:none; user-select:none; }
+    .group > summary::-webkit-details-marker { display:none; }
+    .group > summary::before { content:""; width:8px; height:8px; border-right:2px solid var(--green); border-bottom:2px solid var(--green); transform:rotate(-45deg); transition:transform .15s ease; flex:none; }
+    .group[open] > summary::before { transform:rotate(45deg); }
+    .gname { font-size:1.2rem; font-weight:750; }
+    .gcount { margin-left:auto; padding:3px 10px; border-radius:99px; background:var(--mint); color:var(--green); font-size:.8rem; font-weight:700; }
     .deck { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px; border:1px solid var(--line); border-radius:20px; background:white; box-shadow:0 10px 30px #193d320d; }
     .deck h2 { margin:0 0 2px; font-size:1.15rem; }
     .deck p { margin:0; color:var(--muted); font-size:.88rem; }
@@ -34,88 +41,101 @@
 <main>
   <p class="eyebrow">Português europeu</p>
   <h1>Portuguese Flashcards</h1>
-  <ul>
-    <li class="deck" data-deck="numbers-and-days" data-total="57">
-      <div><h2>Numbers and Days</h2><p>57 cards · Numbers 0–20 · Tens 21–100 · Hundreds 101–1000 · Ordinals · Days of the week</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="numbers-and-days/mobile.html">Touch</a><a class="btn" data-desktop href="numbers-and-days/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-022-clothing-vocabulary" data-total="93">
-      <div><h2>022 · Vocabulary — at the clothing store</h2><p>93 cards · roupa · loja · materiais · adjetivos · cores · verbos</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-022-clothing-vocabulary/mobile.html">Touch</a><a class="btn" data-desktop href="pl-022-clothing-vocabulary/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-023-clothing-phrases" data-total="43">
-      <div><h2>023 · Phrases — at the clothing store</h2><p>43 cards · Greetings · Saying what you want · Colour · Size · Material · Trying it on · Describing how it fits · Likes and dislikes · Price and paying · Exchanging</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-023-clothing-phrases/mobile.html">Touch</a><a class="btn" data-desktop href="pl-023-clothing-phrases/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-024-clothing-dialogue" data-total="58">
-      <div><h2>024 · Dialogue — at the clothing store</h2><p>58 cards · Key words · Dialogue</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-024-clothing-dialogue/mobile.html">Touch</a><a class="btn" data-desktop href="pl-024-clothing-dialogue/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-025-story-lisboa" data-total="85">
-      <div><h2>025 · Story — visita a Lisboa</h2><p>85 cards · Planning the trip · Arrival · Walking around the city · The café and the castle · The bookshop · Key vocabulary</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-025-story-lisboa/mobile.html">Touch</a><a class="btn" data-desktop href="pl-025-story-lisboa/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-026-story-biographies" data-total="36">
-      <div><h2>026 · Story — three short biographies</h2><p>36 cards · Text 1: eu · Text 2: tu · Text 3: ele</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-026-story-biographies/mobile.html">Touch</a><a class="btn" data-desktop href="pl-026-story-biographies/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-027-coffee-vocabulary" data-total="64">
-      <div><h2>027 · Vocabulary — at the coffee shop</h2><p>64 cards · At the coffee shop · Coffee · Other drinks · Savoury snacks · Sweet pastries</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-027-coffee-vocabulary/mobile.html">Touch</a><a class="btn" data-desktop href="pl-027-coffee-vocabulary/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-028-coffee-phrases" data-total="43">
-      <div><h2>028 · Phrases — ordering at the coffee shop</h2><p>43 cards · Greeting · Ordering · Paying · Diminutives · Dialogue</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-028-coffee-phrases/mobile.html">Touch</a><a class="btn" data-desktop href="pl-028-coffee-phrases/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-029-coffee-dialogue" data-total="54">
-      <div><h2>029 · Dialogue — at the coffee shop</h2><p>54 cards · Words from the notes · Dialogue</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-029-coffee-dialogue/mobile.html">Touch</a><a class="btn" data-desktop href="pl-029-coffee-dialogue/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="lexiflow" data-total="78">
-      <div><h2>LexiFlow</h2><p>78 cards · Nouns · Verbs · Adjectives and adverbs · Connectors · Phrases and sentences</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="lexiflow/mobile.html">Touch</a><a class="btn" data-desktop href="lexiflow/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="verbs" data-total="45">
-      <div><h2>Verbs</h2><p>45 cards · Verbs · Other words</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="verbs/mobile.html">Touch</a><a class="btn" data-desktop href="verbs/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="verbs-1-essential" data-total="55">
-      <div><h2>Verbs 1 · Essential — ser, estar, ter, haver, ir</h2><p>55 cards · Conjugate · Meaning · Fill the gap · Sentences</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="verbs-1-essential/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-1-essential/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="verbs-2-essential" data-total="55">
-      <div><h2>Verbs 2 · Essential — fazer, poder, querer, dizer, dar</h2><p>55 cards · Conjugate · Meaning · Fill the gap · Sentences</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="verbs-2-essential/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-2-essential/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="verbs-3-common-irregular" data-total="55">
-      <div><h2>Verbs 3 · Common irregular — vir, ver, saber, pôr, trazer</h2><p>55 cards · Conjugate · Meaning · Fill the gap · Sentences</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="verbs-3-common-irregular/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-3-common-irregular/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="verbs-4-common-irregular" data-total="55">
-      <div><h2>Verbs 4 · Common irregular — sair, ler, pedir, ouvir, dormir</h2><p>55 cards · Conjugate · Meaning · Fill the gap · Sentences</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="verbs-4-common-irregular/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-4-common-irregular/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="verbs-5-other-useful" data-total="55">
-      <div><h2>Verbs 5 · Other useful — ficar, chegar, conhecer, conseguir, perder</h2><p>55 cards · Conjugate · Meaning · Fill the gap · Sentences</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="verbs-5-other-useful/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-5-other-useful/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="verbs-6-other-useful" data-total="55">
-      <div><h2>Verbs 6 · Other useful — seguir, sentir, preferir, subir, cair</h2><p>55 cards · Conjugate · Meaning · Fill the gap · Sentences</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="verbs-6-other-useful/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-6-other-useful/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-030-irregular-verbs" data-total="120">
-      <div><h2>030 · Verbs — irregular verbs in the present</h2><p>120 cards · The 15 irregular verbs · Conjugation: ser, estar, ter, ver, ler · Conjugation: fazer, dizer, trazer, saber, poder · Conjugation: querer, pôr, ouvir, ir, vir · Examples 1 · Examples 2 · Examples 3</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-030-irregular-verbs/mobile.html">Touch</a><a class="btn" data-desktop href="pl-030-irregular-verbs/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-030b-verb-practice" data-total="75">
-      <div><h2>030b · Verbs — practice sentences (present)</h2><p>75 cards · ser — to be · estar — to be · ter — to have · ver — to see · ler — to read · fazer — to do, to make · dizer — to say, to tell · trazer — to bring · saber — to know (how to) · poder — can, to be able to · querer — to want · pôr — to put · ouvir — to hear, to listen · ir — to go · vir — to come</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-030b-verb-practice/mobile.html">Touch</a><a class="btn" data-desktop href="pl-030b-verb-practice/">Mac</a></div>
-    </li>
-    <li class="deck" data-deck="pl-030c-verb-practice-b1-b2" data-total="75">
-      <div><h2>030c · Verbs — practice sentences B1/B2 (present)</h2><p>75 cards · ser — to be · estar — to be · ter — to have · ver — to see · ler — to read · fazer — to do, to make · dizer — to say, to tell · trazer — to bring · saber — to know (how to) · poder — can, to be able to · querer — to want · pôr — to put · ouvir — to hear, to listen · ir — to go · vir — to come</p><p class="known"></p></div>
-      <div class="links"><a class="btn primary" data-mobile href="pl-030c-verb-practice-b1-b2/mobile.html">Touch</a><a class="btn" data-desktop href="pl-030c-verb-practice-b1-b2/">Mac</a></div>
-    </li>
-  </ul>
+  <details class="group" data-group="Portuguese Lab" open>
+    <summary><span class="gname">Portuguese Lab</span><span class="gcount">11 decks</span></summary>
+    <ul>
+      <li class="deck" data-deck="pl-022-clothing-vocabulary" data-total="93">
+        <div><h2>022 · Vocabulary — at the clothing store</h2><p>93 cards · roupa · loja · materiais · +3 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-022-clothing-vocabulary/mobile.html">Touch</a><a class="btn" data-desktop href="pl-022-clothing-vocabulary/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-023-clothing-phrases" data-total="43">
+        <div><h2>023 · Phrases — at the clothing store</h2><p>43 cards · Greetings · Saying what you want · Colour · +7 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-023-clothing-phrases/mobile.html">Touch</a><a class="btn" data-desktop href="pl-023-clothing-phrases/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-024-clothing-dialogue" data-total="58">
+        <div><h2>024 · Dialogue — at the clothing store</h2><p>58 cards · Key words · Dialogue</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-024-clothing-dialogue/mobile.html">Touch</a><a class="btn" data-desktop href="pl-024-clothing-dialogue/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-025-story-lisboa" data-total="85">
+        <div><h2>025 · Story — visita a Lisboa</h2><p>85 cards · Planning the trip · Arrival · Walking around the city · +3 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-025-story-lisboa/mobile.html">Touch</a><a class="btn" data-desktop href="pl-025-story-lisboa/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-026-story-biographies" data-total="36">
+        <div><h2>026 · Story — three short biographies</h2><p>36 cards · Text 1: eu · Text 2: tu · Text 3: ele</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-026-story-biographies/mobile.html">Touch</a><a class="btn" data-desktop href="pl-026-story-biographies/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-027-coffee-vocabulary" data-total="64">
+        <div><h2>027 · Vocabulary — at the coffee shop</h2><p>64 cards · At the coffee shop · Coffee · Other drinks · +2 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-027-coffee-vocabulary/mobile.html">Touch</a><a class="btn" data-desktop href="pl-027-coffee-vocabulary/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-028-coffee-phrases" data-total="43">
+        <div><h2>028 · Phrases — ordering at the coffee shop</h2><p>43 cards · Greeting · Ordering · Paying · +2 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-028-coffee-phrases/mobile.html">Touch</a><a class="btn" data-desktop href="pl-028-coffee-phrases/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-029-coffee-dialogue" data-total="54">
+        <div><h2>029 · Dialogue — at the coffee shop</h2><p>54 cards · Words from the notes · Dialogue</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-029-coffee-dialogue/mobile.html">Touch</a><a class="btn" data-desktop href="pl-029-coffee-dialogue/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-030-irregular-verbs" data-total="120">
+        <div><h2>030 · Verbs — irregular verbs in the present</h2><p>120 cards · The 15 irregular verbs · Conjugation: ser, estar, ter, ver, ler · Conjugation: fazer, dizer, trazer, saber, poder · +4 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-030-irregular-verbs/mobile.html">Touch</a><a class="btn" data-desktop href="pl-030-irregular-verbs/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-030b-verb-practice" data-total="75">
+        <div><h2>030b · Verbs — practice sentences (present)</h2><p>75 cards · ser — to be · estar — to be · ter — to have · +12 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-030b-verb-practice/mobile.html">Touch</a><a class="btn" data-desktop href="pl-030b-verb-practice/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="pl-030c-verb-practice-b1-b2" data-total="75">
+        <div><h2>030c · Verbs — practice sentences B1/B2 (present)</h2><p>75 cards · ser — to be · estar — to be · ter — to have · +12 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="pl-030c-verb-practice-b1-b2/mobile.html">Touch</a><a class="btn" data-desktop href="pl-030c-verb-practice-b1-b2/">Mac</a></div>
+      </li>
+    </ul>
+  </details>
+  <details class="group" data-group="Verbs" open>
+    <summary><span class="gname">Verbs</span><span class="gcount">7 decks</span></summary>
+    <ul>
+      <li class="deck" data-deck="verbs" data-total="45">
+        <div><h2>Verbs</h2><p>45 cards · Verbs · Other words</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="verbs/mobile.html">Touch</a><a class="btn" data-desktop href="verbs/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="verbs-1-essential" data-total="55">
+        <div><h2>Verbs 1 · Essential — ser, estar, ter, haver, ir</h2><p>55 cards · Conjugate · Meaning · Fill the gap · +1 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="verbs-1-essential/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-1-essential/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="verbs-2-essential" data-total="55">
+        <div><h2>Verbs 2 · Essential — fazer, poder, querer, dizer, dar</h2><p>55 cards · Conjugate · Meaning · Fill the gap · +1 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="verbs-2-essential/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-2-essential/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="verbs-3-common-irregular" data-total="55">
+        <div><h2>Verbs 3 · Common irregular — vir, ver, saber, pôr, trazer</h2><p>55 cards · Conjugate · Meaning · Fill the gap · +1 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="verbs-3-common-irregular/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-3-common-irregular/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="verbs-4-common-irregular" data-total="55">
+        <div><h2>Verbs 4 · Common irregular — sair, ler, pedir, ouvir, dormir</h2><p>55 cards · Conjugate · Meaning · Fill the gap · +1 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="verbs-4-common-irregular/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-4-common-irregular/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="verbs-5-other-useful" data-total="55">
+        <div><h2>Verbs 5 · Other useful — ficar, chegar, conhecer, conseguir, perder</h2><p>55 cards · Conjugate · Meaning · Fill the gap · +1 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="verbs-5-other-useful/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-5-other-useful/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="verbs-6-other-useful" data-total="55">
+        <div><h2>Verbs 6 · Other useful — seguir, sentir, preferir, subir, cair</h2><p>55 cards · Conjugate · Meaning · Fill the gap · +1 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="verbs-6-other-useful/mobile.html">Touch</a><a class="btn" data-desktop href="verbs-6-other-useful/">Mac</a></div>
+      </li>
+    </ul>
+  </details>
+  <details class="group" data-group="Vocabulary" open>
+    <summary><span class="gname">Vocabulary</span><span class="gcount">2 decks</span></summary>
+    <ul>
+      <li class="deck" data-deck="numbers-and-days" data-total="57">
+        <div><h2>Numbers and Days</h2><p>57 cards · Numbers 0–20 · Tens 21–100 · Hundreds 101–1000 · +2 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="numbers-and-days/mobile.html">Touch</a><a class="btn" data-desktop href="numbers-and-days/">Mac</a></div>
+      </li>
+      <li class="deck" data-deck="lexiflow" data-total="78">
+        <div><h2>LexiFlow</h2><p>78 cards · Nouns · Verbs · Adjectives and adverbs · +2 more</p><p class="known"></p></div>
+        <div class="links"><a class="btn primary" data-mobile href="lexiflow/mobile.html">Touch</a><a class="btn" data-desktop href="lexiflow/">Mac</a></div>
+      </li>
+    </ul>
+  </details>
   <div class="bar"><span>Tip: in Safari tap Share → “Add to Home Screen”.</span><button id="sync-btn">☁︎ Sync: off</button></div>
 </main>
 <script src="sync.js"></script>
@@ -130,6 +150,17 @@ function counts() {
   });
 }
 Sync.onChange(counts); counts();
+// remember which groups are folded (per device)
+const FOLD_KEY = 'home-folded-groups';
+let folded = [];
+try { folded = JSON.parse(localStorage.getItem(FOLD_KEY) || '[]'); } catch (e) {}
+document.querySelectorAll('details.group').forEach(g => {
+  if (folded.includes(g.dataset.group)) g.open = false;
+  g.addEventListener('toggle', () => {
+    folded = [...document.querySelectorAll('details.group:not([open])')].map(x => x.dataset.group);
+    try { localStorage.setItem(FOLD_KEY, JSON.stringify(folded)); } catch (e) {}
+  });
+});
 Sync.onStatus(t => { document.getElementById('sync-btn').textContent = '☁︎ ' + t; });
 document.getElementById('sync-btn').addEventListener('click', () => Sync.openSettings());
 </script>
