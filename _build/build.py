@@ -57,7 +57,7 @@ for d in decks:
     rows.append((d, len(cards), sections))
     print(f"{d['slug']}: {len(cards)} cards")
 
-GROUP_ORDER = ["Portuguese Lab", "Verbs", "Vocabulary"]   # others follow in order of first appearance
+GROUP_ORDER = ["Portuguese Lab", "Verb tenses · episode 030 verbs", "Verbs", "Vocabulary"]   # others follow in order of first appearance
 
 def default_group(slug):
     return "Portuguese Lab" if slug.startswith("pl-") else "Verbs" if slug.startswith("verbs") else "Vocabulary"
